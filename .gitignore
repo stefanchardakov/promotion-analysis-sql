@@ -7,3 +7,7 @@ data/raw/
 .env
 outputs/
 images/
+
+.pbi/
+*.abf
+*.pbix

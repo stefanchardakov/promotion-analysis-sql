@@ -1,4 +1,12 @@
 # Building the report in Power BI Desktop (Windows)
+
+## Open the saved report
+`project/promo.pbip` holds the model, measures and three report pages. It contains no data.
+1. Run `python src/run.py`.
+2. Open `project/promo.pbip`, then Transform data > Edit parameters and set `DataFolder` to your `data/processed/powerbi/` folder, ending with a backslash.
+3. Click Refresh.
+
+## Or build it yourself
 1. Run `python src/run.py`. The four model tables appear in `data/processed/powerbi/`.
 2. Get data > Text/CSV, load all four. Check that upc and store_id are whole numbers and dates are dates.
 3. Model view: relate fact_sales to dim_store (store_id), dim_product (upc), dim_date (week_end_date). One-to-many, single direction.
