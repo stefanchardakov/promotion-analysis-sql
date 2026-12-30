@@ -1,5 +1,7 @@
 # Did the promotion work? Grocery promotion effectiveness
 
+[![Tests](https://github.com/stefanchardakov/promotion-analysis-sql/actions/workflows/tests.yml/badge.svg)](https://github.com/stefanchardakov/promotion-analysis-sql/actions/workflows/tests.yml)
+
 **Question:** how much do price cuts, displays and features add to sales, and which price cuts cost revenue?
 
 This repository holds the method and code. Results and charts are not published here; run the code on your own copy of the data to produce them.
@@ -11,6 +13,15 @@ This repository holds the method and code. Results and charts are not published 
 4. 95% intervals come from resampling stores 2,000 times.
 
 A check in `sql/05_checks.sql` applies the baseline to non-promoted weeks, to show how far it is from actual sales when nothing is promoted.
+
+## Where to look
+| File | What it shows |
+|---|---|
+| [`sql/03_baseline.sql`](sql/03_baseline.sql) | Window function that builds the 13-week baseline |
+| [`sql/04_analysis.sql`](sql/04_analysis.sql) | Uplift by type, product, discount depth and store |
+| [`sql/05_checks.sql`](sql/05_checks.sql) | Data quality checks |
+| [`tests/test_baseline.py`](tests/test_baseline.py) | Baseline checked on a made-up series with known answers |
+| [`powerbi/`](powerbi/BUILD.md) | Report project with three pages, DAX measures and build steps |
 
 ## Limits
 - This is association, not proof. Retailers choose when to promote, often around expected demand.
